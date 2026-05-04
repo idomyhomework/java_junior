@@ -1,19 +1,43 @@
+
+/**
+ * Representa una biblioteca con su colección de libros.
+ * Contiene todos los metodos necesarios para el funcionamiento completo de una biblioteca
+ * 
+ *
+ * @author Alexander Shcheglov
+ * @version 1.0
+ */
+
 import java.util.ArrayList;
 
 public class Library {
 
     private ArrayList<Book> booksLibrary = new ArrayList<>();
 
+    /**
+     * Metodo para añadir un libro nuevo a la biblioteca
+     * 
+     * @param Book - objeto Libro, creado por su constructor propio
+     * 
+     */
     public void addBook(Book book) {
         for (int i = 0; i < booksLibrary.size(); i++) {
             if (booksLibrary.get(i).getISBN().equalsIgnoreCase(book.getISBN())) {
-                System.out.println("The book already exists in the system");
+                System.out.println("El libro ya fue añadido");
                 return;
             }
         }
         booksLibrary.add(book);
-        System.out.println("The book " + book.getTitle() + " was added successfully");
+        System.out.println("El libro " + book.getTitle() + " fue añadido al sistema");
     }
+
+    /**
+     * Metodo para quitar un libro de la biblioteca
+     * 
+     * @param String - el código isbn, busca este código entre todos los libros de
+     *               la biblioteca.
+     * 
+     */
 
     public void removeBook(String isbn) {
         for (int i = 0; i < booksLibrary.size(); i++) {
@@ -23,8 +47,18 @@ public class Library {
             }
         }
 
-        System.out.println("Book with ISBN " + isbn + " not found");
+        System.out.println("No hay libros con este código " + isbn);
     }
+
+    /**
+     * Metodo para quitar un libro de la biblioteca
+     * 
+     * @param String - el titulo del libro necesario para buscar, busca este titulo
+     *               entre todos los libros de
+     *               la biblioteca.
+     * @return Array List de los libros encontrados.
+     * 
+     */
 
     public ArrayList<Book> findBooksByTitle(String title) {
         ArrayList<Book> foundBooks = new ArrayList<>();
@@ -38,9 +72,15 @@ public class Library {
 
     }
 
+    /**
+     * Metodo para mostrar todos los libros de la biblioteca.
+     * 
+     * 
+     */
+
     public void displayAllBooks() {
         if (booksLibrary.isEmpty()) {
-            System.out.println("No books in the library");
+            System.out.println("No hay libros en la librería");
             return;
         }
 
@@ -51,29 +91,49 @@ public class Library {
 
     }
 
+    /**
+     * Metodo para quitar un libro de la biblioteca
+     * 
+     * @param String - el código isbn, busca este código entre todos los libros de
+     *               la biblioteca. Si el libro con este código existe, el libro se
+     *               vuelve como "prestado" y no pierde su disponibilidad en la
+     *               biblioteca
+     * 
+     */
+
     public void borrowBook(String isbn) {
         for (int i = 0; i < booksLibrary.size(); i++) {
             if (booksLibrary.get(i).getISBN().equalsIgnoreCase(isbn)) {
                 if (booksLibrary.get(i).isBookAvailable()) {
                     booksLibrary.get(i).setAvailable(false);
-                    System.out.println("The book was borrowed successfully");
+                    System.out.println("El libro fue prestado.");
                 } else {
-                    System.out.println("The book is already borrowed");
+                    System.out.println("El libro ya está prestado por la librería.");
                 }
                 return;
             }
 
         }
     }
+
+    /**
+     * Metodo para quitar un libro de la biblioteca
+     * 
+     * @param String - el código isbn, busca este código entre todos los libros de
+     *               la biblioteca. Si el libro con este código existe, el libro se
+     *               vuelve como "devuelto" y vuelve a tener su disponibilidad en la
+     *               biblioteca
+     * 
+     */
 
     public void returnBook(String isbn) {
         for (int i = 0; i < booksLibrary.size(); i++) {
             if (booksLibrary.get(i).getISBN().equalsIgnoreCase(isbn)) {
                 if (!booksLibrary.get(i).isBookAvailable()) {
                     booksLibrary.get(i).setAvailable(true);
-                    System.out.println("The book was returned successfully");
+                    System.out.println("El libro fue devuleto.");
                 } else {
-                    System.out.println("The book was not borrowed");
+                    System.out.println("El libro ya fue devuleto a la librería.");
                 }
 
                 return;
@@ -81,10 +141,6 @@ public class Library {
             }
 
         }
-    }
-
-    public Integer amountOfBooks(){
-        return booksLibrary.size();
     }
 
 }

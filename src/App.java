@@ -1,9 +1,19 @@
+/**
+ * La clase lanzadora del proyecto, aqui se ejecutan todos los metodos de la
+ * biblioteca
+ * 
+ * 
+ *
+ * @author Alexander Shcheglov
+ * @version 1.0
+ */
+
 public class App {
     public static void main(String[] args) throws Exception {
         Library library = new Library();
 
-        String[] options = { "1.Add a book", "2.Remove a book", "3.Search for a book", "4.Borrow a book",
-                "5.Return a book", "6. Display all books", "7.Exit programm" };
+        String[] options = { "1.Añadir libro", "2.Quitar libro", "3.Buscar libro (código isbn)", "4.Prestar libro",
+                "5.Devolver libro", "6. Mostrar todos los libros", "7.Salir del programa" };
 
         java.util.Scanner scan = new java.util.Scanner(System.in);
         int userOption = 0;
@@ -17,52 +27,49 @@ public class App {
             scan.nextLine();
             switch (userOption) {
                 case 1:
-                    System.out.println("Print the book's title: ");
+                    System.out.println("Introduce el título del libro");
                     String bookTitle = scan.nextLine();
-                    System.out.println("Print the book's author: ");
+                    System.out.println("Quien es el autor del libro?");
                     String bookAuthor = scan.nextLine();
-                    System.out.println("Print the book's ISBN: ");
+                    System.out.println("Introduce el ISBN del libro: ");
                     String bookISBN = scan.nextLine();
                     Book newBook = new Book(bookTitle, bookAuthor, bookISBN);
                     library.addBook(newBook);
                     System.out.println("*************");
                     break;
                 case 2:
-                    System.out.println("Print the isbn of the book you want to remove");
+                    System.out.println("Introduce el isbn del libro que quieres quitar");
                     String isbn = scan.nextLine();
                     library.removeBook(isbn);
                     System.out.println("*************");
                     break;
                 case 3:
-                    System.out.println("Print the book you want to search for");
+                    System.out.println("Introduce el isbn del libro que estas buscando");
                     String title = scan.nextLine();
                     library.findBooksByTitle(title);
                     System.out.println("*************");
                     break;
                 case 4:
-                    System.out.println("Print the isbn of the book that you will borrow");
+                    System.out.println("Introduce el isbn del libro que quieres llevar");
                     String isbnBorrow = scan.nextLine();
                     library.borrowBook(isbnBorrow);
                     System.out.println("*************");
                     break;
                 case 5:
-                    System.out.println("Print the isbn of the book that you are returning");
+                    System.out.println("Introduce el isbn del libro que estas devolviendo");
                     String isbnReturn = scan.nextLine();
                     library.returnBook(isbnReturn);
                     System.out.println("*************");
                     break;
                 case 6:
                     library.displayAllBooks();
-                    if (library.amountOfBooks() != 0) {
-                        System.out.println("*** ALL BOOKS HAVE BEEN DISPLAYED ***");
-                    }
                     System.out.println("*************");
                     break;
                 case 7:
-                    System.out.println("*** CLOSING THE PROGRAMM ***");
+                    System.out.println("*** SALIENDO ***");
                     break;
                 default:
-                    System.out.println("Print the correct option (1-7) >>>");
+                    System.out.println("Introduce una opción correcta (1-7) >>>");
                     break;
             }
         }

@@ -1,3 +1,12 @@
+/**
+ * Representa un libro dentro de una biblioteca.
+ * Contiene información sobre su título, autor, código ISBN y estado de
+ * préstamo.
+ *
+ * @author Alexander Shcheglov
+ * @version 1.0
+ */
+
 public class Book {
     private String title;
     private String author;
@@ -11,46 +20,67 @@ public class Book {
         this.isAvailable = true;
     }
 
-    // getters
+    /**
+     *
+     * @return devuelve el título del libro
+     */
 
     public String getTitle() {
         return title;
     }
 
+    /**
+     *
+     * @return devuelve al autor del libro
+     */
+
     public String getAuthor() {
         return author;
     }
+
+    /**
+     *
+     * @return devuelve el ISBN del libro
+     */
 
     public String getISBN() {
         return isbn;
     }
 
-    public Boolean isBookAvailable(){
+    /**
+     *
+     * @return devuelve true si el libro esta disponible, false si esta prestado
+     */
+
+    public Boolean isBookAvailable() {
         return isAvailable;
     }
 
-    public String bookAvailable() {
-       return isAvailable ? "Available" : "Not available";
+    /**
+     *
+     * @return devuelve un string que se utiliza en la funcioón toString() para
+     *         mostrar la información del objeto.
+     */
+
+    private String bookAvailable() {
+        return isAvailable ? "Disponible" : "No disponible";
     }
 
-    // setters
-
+    /**
+     * Manejo de disponibilidad de cierto libro
+     * 
+     * @param available - true o false
+     * 
+     */
     public void setAvailable(boolean available) {
         this.isAvailable = available;
     }
 
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public void setAuthor(String author) {
-        this.author = author;
-    }
-
-    public void setISBN(String isbn) {
-        this.isbn = isbn;
-    }
-
+    /**
+     *
+     * @return devuelve un string con toda la información del objeto
+     * 
+     */
     @Override
     public String toString() {
         return "Book title: '" + this.getTitle() + "'\n Book Author: " + this.getAuthor() + "\n Book ISBN: "
