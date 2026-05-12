@@ -34,8 +34,8 @@ public class Library {
     /**
      * Metodo para quitar un libro de la biblioteca
      * 
-     * @param String - el código isbn, busca este código entre todos los libros de
-     *               la biblioteca.
+     * @param isbn - el código isbn, busca este código entre todos los libros de
+     *             la biblioteca.
      * 
      */
 
@@ -53,9 +53,9 @@ public class Library {
     /**
      * Metodo para quitar un libro de la biblioteca
      * 
-     * @param String - el titulo del libro necesario para buscar, busca este titulo
-     *               entre todos los libros de
-     *               la biblioteca.
+     * @param title - el titulo del libro necesario para buscar, busca este titulo
+     *              entre todos los libros de
+     *              la biblioteca.
      * @return Array List de los libros encontrados.
      * 
      */
@@ -94,10 +94,10 @@ public class Library {
     /**
      * Metodo para quitar un libro de la biblioteca
      * 
-     * @param String - el código isbn, busca este código entre todos los libros de
-     *               la biblioteca. Si el libro con este código existe, el libro se
-     *               vuelve como "prestado" y no pierde su disponibilidad en la
-     *               biblioteca
+     * @param isbn - el código isbn, busca este código entre todos los libros de
+     *             la biblioteca. Si el libro con este código existe, el libro se
+     *             vuelve como "prestado" y no pierde su disponibilidad en la
+     *             biblioteca
      * 
      */
 
@@ -117,12 +117,12 @@ public class Library {
     }
 
     /**
-     * Metodo para quitar un libro de la biblioteca
+     * Metodo para devolver un libro a la biblioteca
      * 
-     * @param String - el código isbn, busca este código entre todos los libros de
-     *               la biblioteca. Si el libro con este código existe, el libro se
-     *               vuelve como "devuelto" y vuelve a tener su disponibilidad en la
-     *               biblioteca
+     * @param isbn - el código isbn, busca este código entre todos los libros de
+     *             la biblioteca. Si el libro con este código existe, el libro se
+     *             vuelve como "devuelto" y vuelve a tener su disponibilidad en la
+     *             biblioteca
      * 
      */
 
