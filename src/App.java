@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 /**
  * La clase lanzadora del proyecto, aqui se ejecutan todos los metodos de la
  * biblioteca
@@ -12,7 +14,7 @@ public class App {
     public static void main(String[] args) throws Exception {
         Library library = new Library();
 
-        String[] options = { "1.Añadir libro", "2.Quitar libro", "3.Buscar libro (código isbn)", "4.Prestar libro",
+        String[] options = { "1.Añadir libro", "2.Quitar libro", "3.Buscar libro (titulo)", "4.Prestar libro",
                 "5.Devolver libro", "6. Mostrar todos los libros", "7.Salir del programa" };
 
         java.util.Scanner scan = new java.util.Scanner(System.in);
@@ -38,15 +40,23 @@ public class App {
                     System.out.println("*************");
                     break;
                 case 2:
-                    System.out.println("Introduce el isbn del libro que quieres quitar");
+                    System.out.println("Introduce el isbn del libro que quieres quitar: ");
                     String isbn = scan.nextLine();
                     library.removeBook(isbn);
                     System.out.println("*************");
                     break;
                 case 3:
-                    System.out.println("Introduce el isbn del libro que estas buscando");
+                    System.out.println("Introduce el titulo del libro que estas buscando");
                     String title = scan.nextLine();
-                    library.findBooksByTitle(title);
+                    ArrayList<Book> foundBooks = library.findBooksByTitle(title);
+                    if (foundBooks.size() == 0) {
+                        System.out.println("No hay libros con este titulo!");
+                    } else {
+                        System.out.println("Libros encontrados: ");
+                        for (Book book : foundBooks) {
+                            System.out.println(book.toString());
+                        }
+                    }
                     System.out.println("*************");
                     break;
                 case 4:

@@ -43,6 +43,7 @@ public class Library {
         for (int i = 0; i < booksLibrary.size(); i++) {
             if (booksLibrary.get(i).getISBN().equalsIgnoreCase(isbn)) {
                 booksLibrary.remove(i);
+                System.out.println("El libro fue borrado del sistema!");
                 return;
             }
         }
